@@ -9,21 +9,17 @@ internal class Snake
 {
     private Texture2D textura;
     public int Size { get; set; }
-    public int ResX { get; set; }
-    public int ResY { get; set; }
     public int Squares { get; private set; }
-    public int SnakeX { get; private set; }
-    public int SnakeY { get; private set; }
+    public int SnakeWidth { get; private set; }
+    public int SnakeHeight { get; private set; }
     public int SnakeMoveX { get; set; }
     public int SnakeMoveY { get; set; }
 
-    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int resX, int resY, int size, int snakeX, int snakeY, Color barva)
+    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int size, int snakeWidth, int snakeHeight, Color barva)
     {
         Size = size;
-        ResX = resX;
-        ResY = resY;
-        SnakeX = snakeX;
-        SnakeY = snakeY;
+        SnakeWidth = snakeHeight;
+        SnakeWidth = snakeWidth;
         
         textura = new Texture2D(device, Size, Size);
         Color[] dataOoBarve = new Color[Size*Size];
@@ -38,10 +34,10 @@ internal class Snake
     
     public void Vykresli(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(textura, new Vector2(SnakeX, SnakeY), Color.White);
+        spriteBatch.Draw(textura, new Vector2(SnakeWidth, SnakeHeight), Color.White);
     }
 
-    public void Move(KeyboardState stavKlavesnice, int resX, int resY, int size, int speed)
+    public void Move(KeyboardState stavKlavesnice, int resX, int resY, int speed)
     {
         
         if (stavKlavesnice.IsKeyDown(Keys.W))
@@ -69,11 +65,11 @@ internal class Snake
         }
 
         
-        SnakeX += SnakeMoveX;
-        SnakeY += SnakeMoveY;
+        SnakeWidth += SnakeMoveX;
+        SnakeHeight += SnakeMoveY;
         
-        SnakeX = Math.Clamp(SnakeX, 0, ResX - Size);
-        SnakeY = Math.Clamp(SnakeY, 0, ResY - Size);
+        SnakeWidth = Math.Clamp(SnakeWidth, 0, resX - Size);
+        SnakeHeight = Math.Clamp(SnakeHeight, 0, resY - Size);
     }
 
     public void AddSquare(GraphicsDevice device, Color barva)

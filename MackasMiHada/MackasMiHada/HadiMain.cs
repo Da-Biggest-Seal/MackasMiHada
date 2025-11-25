@@ -21,22 +21,20 @@ public class HadiMain : Game
 
     protected override void Initialize()
     {
-        int plocha = 20;
+        int gridSize = 20;
         
         int resX = 800;
         int resY = resX;
-        
-        int sizeCtverecku = resY / plocha;
-        int playerCtverecky = 1;
+        int sizeCtverecku = resY / gridSize;
         
         _graphics.PreferredBackBufferWidth = resX;
         _graphics.PreferredBackBufferHeight = resY;
         _graphics.ApplyChanges();
 
-        int snakeX = sizeCtverecku;
-        int snakeY = 0;
+        int snakeWidth = sizeCtverecku;
+        int snakeHeight = 0;
         
-        snake = new Snake(_graphics, GraphicsDevice, resX, resY, sizeCtverecku, snakeX, snakeY, Color.LimeGreen);
+        snake = new Snake(_graphics, GraphicsDevice, sizeCtverecku, snakeWidth, snakeHeight, Color.LimeGreen);
         
         base.Initialize();
     }
@@ -54,7 +52,7 @@ public class HadiMain : Game
             Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
-        snake.Move(Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, snake.Size, 4);
+        snake.Move(Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, 4);
 
         if (Keyboard.GetState().IsKeyDown(Keys.OemPlus) || Keyboard.GetState().IsKeyDown(Keys.Add))
         {
