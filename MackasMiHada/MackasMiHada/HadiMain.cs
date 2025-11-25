@@ -36,7 +36,7 @@ public class HadiMain : Game
         int snakeX = sizeCtverecku;
         int snakeY = 0;
         
-        snake = new Snake(_graphics, GraphicsDevice, resX, resY, sizeCtverecku, playerCtverecky, snakeX, snakeY, plocha, Color.LimeGreen);
+        snake = new Snake(_graphics, GraphicsDevice, resX, resY, sizeCtverecku, snakeX, snakeY, Color.LimeGreen);
         
         base.Initialize();
     }
@@ -54,12 +54,12 @@ public class HadiMain : Game
             Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
-        snake.Move(Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, snake.Size, 4, snake.SnakeMoveX, snake.SnakeMoveY);
-        int[,] grid = new int[snake.Plocha, snake.Plocha];
+        snake.Move(Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, snake.Size, 4);
 
-        int playerGridPosX = (snake.SnakeX + (snake.ResX / snake.Plocha)) / (snake.ResX / snake.Plocha);
-        int playerGridPosY = (snake.SnakeY + (snake.ResX / snake.Plocha)) / (snake.ResY / snake.Plocha);
-        Console.Write(playerGridPosX.ToString() + " " + playerGridPosY.ToString() + ";");
+        if (Keyboard.GetState().IsKeyDown(Keys.OemPlus) || Keyboard.GetState().IsKeyDown(Keys.Add))
+        {
+            snake.AddSquare(GraphicsDevice, Color.LimeGreen);
+        }
         
         base.Update(gameTime);
     }

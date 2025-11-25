@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -7,7 +8,7 @@ namespace MackasMiHada;
 internal class Snake
 {
     private Texture2D textura;
-    public int Size { get; private set; }
+    public int Size { get; set; }
     public int ResX { get; set; }
     public int ResY { get; set; }
     public int Squares { get; private set; }
@@ -15,17 +16,14 @@ internal class Snake
     public int SnakeY { get; private set; }
     public int SnakeMoveX { get; set; }
     public int SnakeMoveY { get; set; }
-    public int Plocha { get; private set; }
 
-    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int resX, int resY, int size, int squares, int snakeX, int snakeY, int plocha, Color barva)
+    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int resX, int resY, int size, int snakeX, int snakeY, Color barva)
     {
         Size = size;
         ResX = resX;
         ResY = resY;
-        Squares = squares;
         SnakeX = snakeX;
         SnakeY = snakeY;
-        Plocha = plocha;
         
         textura = new Texture2D(device, Size, Size);
         Color[] dataOoBarve = new Color[Size*Size];
@@ -43,15 +41,13 @@ internal class Snake
         spriteBatch.Draw(textura, new Vector2(SnakeX, SnakeY), Color.White);
     }
 
-    public void Move(KeyboardState stavKlavesnice, int resX, int resY, int size, int speed, int snakeMoveX, int snakeMoveY)
+    public void Move(KeyboardState stavKlavesnice, int resX, int resY, int size, int speed)
     {
+        
         if (stavKlavesnice.IsKeyDown(Keys.W))
         {
-            if (ResX % size == 0 && ResX % size == 0)
-            {
-                SnakeMoveY = -speed;
-                SnakeMoveX = 0;
-            }
+            SnakeMoveY = -speed;
+            SnakeMoveX = 0;
         }
 
         if (stavKlavesnice.IsKeyDown(Keys.S))
@@ -72,11 +68,24 @@ internal class Snake
             SnakeMoveY = 0;
         }
 
-        if ((SnakeX + Size) <= ResX && SnakeX >= 0 && (SnakeY + Size) < ResY && SnakeY >= 0)
-        {
-            SnakeX += snakeMoveX;
-            SnakeY += snakeMoveY;
-        }
+        
+        SnakeX += SnakeMoveX;
+        SnakeY += SnakeMoveY;
+        
+        SnakeX = Math.Clamp(SnakeX, 0, ResX - Size);
+        SnakeY = Math.Clamp(SnakeY, 0, ResY - Size);
     }
 
+    public void AddSquare(GraphicsDevice device, Color barva)
+    {
+        Squares ++;
+
+        textura = new Texture2D(device, Squares * Size, Size);
+        Color[] dataOoBarve = new Color[(Squares * Size) * Size];
+
+        for (int i = 0; i < dataOoBarve.Length; i++)
+            dataOoBarve[i] = barva;
+
+        textura.SetData(dataOoBarve);
+    }
 }
