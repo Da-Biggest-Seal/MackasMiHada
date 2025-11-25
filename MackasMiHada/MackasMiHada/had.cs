@@ -11,18 +11,21 @@ internal class Snake
     public int ResX { get; set; }
     public int ResY { get; set; }
     public int Squares { get; private set; }
-    
     public int SnakeX { get; private set; }
     public int SnakeY { get; private set; }
     public int SnakeMoveX { get; set; }
     public int SnakeMoveY { get; set; }
+    public int Plocha { get; private set; }
 
-    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int resX, int resY, int size, int squares, int snakeX, int snakeY, Color barva)
+    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int resX, int resY, int size, int squares, int snakeX, int snakeY, int plocha, Color barva)
     {
         Size = size;
         ResX = resX;
         ResY = resY;
         Squares = squares;
+        SnakeX = snakeX;
+        SnakeY = snakeY;
+        Plocha = plocha;
         
         textura = new Texture2D(device, Size, Size);
         Color[] dataOoBarve = new Color[Size*Size];
@@ -44,7 +47,7 @@ internal class Snake
     {
         if (stavKlavesnice.IsKeyDown(Keys.W))
         {
-            if (ResX %  == 0 && ResX % size == 0)
+            if (ResX % size == 0 && ResX % size == 0)
             {
                 SnakeMoveY = -speed;
                 SnakeMoveX = 0;
@@ -68,9 +71,12 @@ internal class Snake
             SnakeMoveX = speed;
             SnakeMoveY = 0;
         }
-        
-        SnakeX += snakeMoveX;
-        SnakeY += snakeMoveY;
+
+        if ((SnakeX + Size) <= ResX && SnakeX >= 0 && (SnakeY + Size) < ResY && SnakeY >= 0)
+        {
+            SnakeX += snakeMoveX;
+            SnakeY += snakeMoveY;
+        }
     }
 
 }

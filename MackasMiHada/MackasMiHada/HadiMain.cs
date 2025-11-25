@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -25,17 +26,17 @@ public class HadiMain : Game
         int resX = 800;
         int resY = resX;
         
-        int size = resY / plocha;
-        int ctverecky = 1;
+        int sizeCtverecku = resY / plocha;
+        int playerCtverecky = 1;
         
         _graphics.PreferredBackBufferWidth = resX;
         _graphics.PreferredBackBufferHeight = resY;
         _graphics.ApplyChanges();
 
-        int snakeX = size;
+        int snakeX = sizeCtverecku;
         int snakeY = 0;
         
-        snake = new Snake(_graphics, GraphicsDevice, resX, resY, size, ctverecky, snakeX, snakeY, Color.LimeGreen);
+        snake = new Snake(_graphics, GraphicsDevice, resX, resY, sizeCtverecku, playerCtverecky, snakeX, snakeY, plocha, Color.LimeGreen);
         
         base.Initialize();
     }
@@ -54,7 +55,12 @@ public class HadiMain : Game
             Exit();
 
         snake.Move(Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, snake.Size, 4, snake.SnakeMoveX, snake.SnakeMoveY);
+        int[,] grid = new int[snake.Plocha, snake.Plocha];
 
+        int playerGridPosX = (snake.SnakeX + (snake.ResX / snake.Plocha)) / (snake.ResX / snake.Plocha);
+        int playerGridPosY = (snake.SnakeY + (snake.ResX / snake.Plocha)) / (snake.ResY / snake.Plocha);
+        Console.Write(playerGridPosX.ToString() + " " + playerGridPosY.ToString() + ";");
+        
         base.Update(gameTime);
     }
 
