@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -8,18 +9,23 @@ namespace MackasMiHada;
 internal class Snake
 {
     private Texture2D textura;
+    private List<Vector2> segments;
     public int Size { get; set; }
     public int Squares { get; private set; }
+    public int SnakeX { get; private set; }
+    public int SnakeY { get; private set; }
     public int SnakeWidth { get; private set; }
     public int SnakeHeight { get; private set; }
     public int SnakeMoveX { get; set; }
     public int SnakeMoveY { get; set; }
 
-    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int size, int snakeWidth, int snakeHeight, Color barva)
+    public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int size,int snakeX, int snakeY, int snakeWidth, int snakeHeight, Color barva)
     {
         Size = size;
-        SnakeWidth = snakeHeight;
+        SnakeX = snakeX;
+        SnakeY = snakeY;
         SnakeWidth = snakeWidth;
+        SnakeHeight = snakeHeight;
         
         textura = new Texture2D(device, Size, Size);
         Color[] dataOoBarve = new Color[Size*Size];
@@ -30,6 +36,9 @@ internal class Snake
         }
 
         textura.SetData(dataOoBarve);
+
+        segments = new List<Vector2>();
+        segments.Add();
     }
     
     public void Vykresli(SpriteBatch spriteBatch)

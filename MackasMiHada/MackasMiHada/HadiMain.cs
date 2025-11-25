@@ -33,8 +33,10 @@ public class HadiMain : Game
 
         int snakeWidth = sizeCtverecku;
         int snakeHeight = 0;
+        int snakeX = 0;
+        int snakeY = 0;
         
-        snake = new Snake(_graphics, GraphicsDevice, sizeCtverecku, snakeWidth, snakeHeight, Color.LimeGreen);
+        snake = new Snake(_graphics, GraphicsDevice, sizeCtverecku, snakeX, snakeY, snakeWidth, snakeHeight, Color.LimeGreen);
         
         base.Initialize();
     }
