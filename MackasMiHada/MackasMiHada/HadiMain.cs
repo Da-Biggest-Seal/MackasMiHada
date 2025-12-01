@@ -1,16 +1,23 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace MackasMiHada;
 
-public class HadiMain : Game
+public class HadiMain : Game //TU definuj promenny
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     
     Snake snake;
+    int sizeCtverecku;
+    int snakeWidth;
+    int snakeHeight;
+    int snakeX;
+    int snakeY;
+    int gridSize;
+    int resX;
+    int resY;
 
     public HadiMain()
     {
@@ -19,22 +26,22 @@ public class HadiMain : Game
         IsMouseVisible = true;
     }
 
-    protected override void Initialize()
+    protected override void Initialize() //TU jim dej hodnotu
     {
         int gridSize = 20;
         
         int resX = 800;
         int resY = resX;
-        int sizeCtverecku = resY / gridSize;
+        sizeCtverecku = resY / gridSize;
         
         _graphics.PreferredBackBufferWidth = resX;
         _graphics.PreferredBackBufferHeight = resY;
         _graphics.ApplyChanges();
 
-        int snakeWidth = sizeCtverecku;
-        int snakeHeight = 0;
-        int snakeX = 0;
-        int snakeY = 0;
+        snakeWidth = sizeCtverecku;
+        snakeHeight = 0;
+        snakeX = 0;
+        snakeY = 0;
         
         snake = new Snake(_graphics, GraphicsDevice, sizeCtverecku, snakeX, snakeY, snakeWidth, snakeHeight, Color.LimeGreen);
         
@@ -54,7 +61,7 @@ public class HadiMain : Game
             Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
-        snake.Move(Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, 4);
+        snake.Move(gameTime, Keyboard.GetState(), _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight, sizeCtverecku);
 
         if (Keyboard.GetState().IsKeyDown(Keys.OemPlus) || Keyboard.GetState().IsKeyDown(Keys.Add))
         {

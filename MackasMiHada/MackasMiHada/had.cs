@@ -18,6 +18,8 @@ internal class Snake
     public int SnakeHeight { get; private set; }
     public int SnakeMoveX { get; set; }
     public int SnakeMoveY { get; set; }
+    public double moveTimer { get; private set; }
+    public double moveDelay { get; private set; }
 
     public Snake(GraphicsDeviceManager graphics, GraphicsDevice device, int size,int snakeX, int snakeY, int snakeWidth, int snakeHeight, Color barva)
     {
@@ -26,6 +28,9 @@ internal class Snake
         SnakeY = snakeY;
         SnakeWidth = snakeWidth;
         SnakeHeight = snakeHeight;
+        
+        moveTimer = 0;
+        moveDelay = 0.15;
         
         textura = new Texture2D(device, Size, Size);
         Color[] dataOoBarve = new Color[Size*Size];
@@ -38,17 +43,20 @@ internal class Snake
         textura.SetData(dataOoBarve);
 
         segments = new List<Vector2>();
-        segments.Add();
+        segments.Add(new Vector2(SnakeWidth, SnakeHeight));
+        Squares = 1;
     }
     
     public void Vykresli(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(textura, new Vector2(SnakeWidth, SnakeHeight), Color.White);
+        foreach (Vector2 segment in segments)
+        {
+            spriteBatch.Draw(textura, segment, Color.White); 
+        }
     }
 
-    public void Move(KeyboardState stavKlavesnice, int resX, int resY, int speed)
+    public void Move(GameTime gameTime, KeyboardState stavKlavesnice, int resX, int resY, int speed)
     {
-        
         if (stavKlavesnice.IsKeyDown(Keys.W))
         {
             SnakeMoveY = -speed;
@@ -73,12 +81,19 @@ internal class Snake
             SnakeMoveY = 0;
         }
 
-        
-        SnakeWidth += SnakeMoveX;
-        SnakeHeight += SnakeMoveY;
-        
-        SnakeWidth = Math.Clamp(SnakeWidth, 0, resX - Size);
-        SnakeHeight = Math.Clamp(SnakeHeight, 0, resY - Size);
+        moveTimer += gameTime.ElapsedGameTime.TotalSeconds;
+        Console.WriteLine(moveTimer);
+        Console.WriteLine(moveDelay);
+
+        if (moveTimer >= moveDelay)
+        {
+            SnakeWidth += SnakeMoveX;
+            SnakeHeight += SnakeMoveY;
+            moveTimer = 0;
+
+            SnakeWidth = Math.Clamp(SnakeWidth, 0, resX - Size);
+            SnakeHeight = Math.Clamp(SnakeHeight, 0, resY - Size);
+        }
     }
 
     public void AddSquare(GraphicsDevice device, Color barva)
